@@ -1,0 +1,13 @@
+workflows:
+  web-build:
+    name: One Ummah Web Build
+    max_build_duration: 60
+    environment:
+      node: 18
+    scripts:
+      - name: Install dependencies
+        script: npm ci || npm install
+      - name: Build
+        script: npm run build
+    artifacts:
+      - dist/**
